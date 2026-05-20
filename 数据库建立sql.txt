@@ -1,0 +1,40 @@
+-- 创建数据库
+CREATE DATABASE IF NOT EXISTS school DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE school;
+
+-- 用户表
+CREATE TABLE IF NOT EXISTS `user` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `role` enum('user','admin') NOT NULL DEFAULT 'user',
+  `avatar` varchar(255) DEFAULT '',
+  `create_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 留言表
+CREATE TABLE IF NOT EXISTS `messages` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `content` text NOT NULL,
+  `image_path` varchar(255) DEFAULT '',
+  `create_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 留言回复表
+CREATE TABLE IF NOT EXISTS `message_reply` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `msg_id` int(11) NOT NULL,
+  `reply_username` varchar(50) NOT NULL,
+  `reply_content` text NOT NULL,
+  `reply_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `msg_id` (`msg_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

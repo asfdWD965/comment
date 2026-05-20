@@ -1,0 +1,542 @@
+/* ======================================
+   全局基础样式与重置
+   作用：统一浏览器默认样式，建立全局设计规范
+   ====================================== */
+* {
+    margin: 0; /* 清除所有元素默认外边距 */
+    padding: 0; /* 清除所有元素默认内边距 */
+    box-sizing: border-box; /* 盒模型：宽高包含内边距和边框，避免布局溢出 */
+    font-family: "Microsoft YaHei", sans-serif; /* 全局字体：微软雅黑，兼容Windows系统 */
+}
+
+body {
+    background-color: #f5f7fa; /* 页面背景色：浅灰色，护眼且不刺眼 */
+    color: #333; /* 全局文字颜色：深灰色，比纯黑更柔和 */
+    line-height: 1.6; /* 全局行高：提升文字可读性 */
+    padding-top: 50px; /* 顶部内边距：为固定导航栏预留空间 */
+    overflow-anchor: none; /* 禁用浏览器滚动锚定，防止页面意外跳动 */
+    scroll-behavior: auto !important; /* 强制禁用平滑滚动，保证页面跳转速度 */
+}
+
+/* ======================================
+   全局固定顶部导航栏
+   作用：显示用户信息和快捷操作，始终固定在页面顶部
+   ====================================== */
+.top-header {
+    position: fixed; /* 固定定位：脱离文档流，不随页面滚动 */
+    top: 0;
+    left: 0;
+    width: 100%; /* 宽度占满整个视口 */
+    height: 50px; /* 固定高度 */
+    background: #fff; /* 白色背景，与内容区区分 */
+    border-bottom: 1px solid #eee; /* 底部边框：视觉分隔 */
+    display: flex; /* Flex布局：快速实现水平对齐 */
+    align-items: center; /* 垂直居中 */
+    justify-content: flex-end; /* 内容右对齐 */
+    padding: 0 30px; /* 左右内边距 */
+    z-index: 9999; /* 极高层级：确保在所有元素之上 */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* 轻微阴影：增加层次感 */
+}
+
+.top-header .user-info {
+    font-size: 14px;
+    color: #666;
+}
+
+.top-header .user-info a {
+    color: #3498db; /* 链接色：主题蓝色 */
+    text-decoration: none; /* 去除下划线 */
+    margin-left: 15px; /* 链接之间的间距 */
+}
+
+.top-header .user-info a:hover {
+    text-decoration: underline; /* 鼠标悬停显示下划线，提升交互感 */
+}
+
+/* ======================================
+   整体布局框架
+   作用：实现左侧固定菜单+右侧内容区的经典后台布局
+   ====================================== */
+.layout-wrap {
+    display: flex; /* Flex布局：左右分栏 */
+    min-height: 100vh; /* 最小高度占满视口，保证侧边栏高度一致 */
+}
+
+/* 左侧固定菜单 */
+.left-sidebar {
+    width: 220px; /* 固定宽度 */
+    background: #2c3e50; /* 深色背景：与内容区形成强烈对比 */
+    padding-top: 20px;
+    position: fixed; /* 固定定位：不随页面滚动 */
+    top: 50px; /* 顶部偏移：避开导航栏 */
+    height: calc(100vh - 50px); /* 高度计算：视口高度减去导航栏高度 */
+}
+
+.left-sidebar .menu-item {
+    display: block; /* 块级元素：占满整行宽度 */
+    width: 100%;
+    padding: 12px 20px;
+    background: none;
+    border: none;
+    color: #ecf0f1; /* 浅色文字：在深色背景上清晰可见 */
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer; /* 鼠标指针变为手型，提示可点击 */
+    transition: 0.2s; /* 过渡动画：hover效果更平滑 */
+}
+
+.left-sidebar .menu-item:hover,
+.left-sidebar .menu-item.active {
+    background: #3498db; /* 选中/悬停背景色：主题蓝色 */
+    color: #fff; /* 文字变为纯白色 */
+}
+
+/* 右侧主内容区 */
+.main-content {
+    flex: 1; /* 弹性占满剩余宽度 */
+    margin-left: 220px; /* 左边距：避开左侧固定菜单 */
+    padding: 20px 30px 30px 30px; /* 内边距：内容与边框保持距离 */
+}
+
+/* 内容卡片：所有内容都放在卡片中，统一视觉风格 */
+.content-card {
+    background: #fff; /* 白色背景 */
+    border-radius: 12px; /* 大圆角：现代设计风格 */
+    padding: 25px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05); /* 轻微阴影：增加立体感 */
+}
+
+.content-card h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: #2c3e50; /* 标题色：与侧边栏背景色一致，保持视觉统一 */
+}
+
+.content-card h3 {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #2c3e50;
+}
+
+.content-card hr {
+    border: none; /* 清除默认边框 */
+    height: 1px; /* 自定义高度 */
+    background: #eee; /* 浅灰色分隔线 */
+    margin: 14px 0 24px 0;
+}
+
+/* 标签页内容：默认隐藏，通过JS切换显示 */
+.tab-content {
+    display: none;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+/* ======================================
+   表单通用样式
+   作用：统一所有输入框、按钮的外观
+   ====================================== */
+input, textarea {
+    width: 100%; /* 宽度占满父容器 */
+    padding: 10px 14px;
+    border: 1px solid #e4e7ed; /* 浅灰色边框 */
+    border-radius: 8px; /* 圆角 */
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+button {
+    background: #3498db; /* 主题蓝色 */
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: 0.8; /* 鼠标悬停降低透明度，提升交互感 */
+}
+
+/* 提示信息 */
+.msg {
+    display: block;    /* 强制显示 */
+    color: red;        /* 错误红色 */
+    margin: 10px 0;
+    text-align: center;
+}
+
+/* ======================================
+   留言板专属样式
+   作用：美化留言列表和回复模块
+   ====================================== */
+/* 单条留言卡片 */
+.msg-item {
+    background: #fff;
+    border: 1px solid #e8e9eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.msg-user {
+    font-size: 15px;
+    font-weight: 600; /* 加粗用户名 */
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.msg-text {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.msg-img {
+    max-width: 240px !important; /* 限制图片最大宽度，防止溢出 */
+    border-radius: 8px;
+    margin: 6px 0;
+}
+
+.msg-item p {
+    font-size: 14px;
+    color: #444;
+    margin: 4px 0;
+}
+
+/* 留言底部：时间和操作按钮 */
+.msg-footer {
+    display: flex;
+    justify-content: space-between; /* 左右两端对齐 */
+    align-items: center; /* 垂直居中 */
+    padding-top: 10px;
+    border-top: 1px solid #f5f5f5; /* 顶部分隔线 */
+}
+
+.msg-btns {
+    display: flex;
+    gap: 10px; /* 按钮之间的间距 */
+}
+
+.msg-time {
+    font-size: 12px;
+    color: #999; /* 浅灰色：弱化时间信息 */
+}
+
+/* 回复输入框：默认隐藏，点击回复按钮显示 */
+.reply-input-wrap {
+    display: none;
+    margin-top: 16px;
+}
+
+.reply-input-wrap textarea {
+    min-height: 90px; /* 最小高度 */
+    border-radius: 8px;
+}
+
+/* 回复列表容器 */
+.reply-box {
+    margin-top: 14px;
+    background: #f9fafc; /* 浅灰色背景：与主留言区分 */
+    border-radius: 10px;
+    padding: 14px;
+}
+
+/* 单条回复 */
+.reply-item {
+    font-size: 13px;
+    padding: 6px 0 6px 10px;
+    border-left: 2px solid #3498db; /* 左侧蓝色竖线：视觉标识 */
+    margin-bottom: 8px;
+    color: #555;
+}
+
+/* ======================================
+   登录/注册/找回密码页面通用样式
+   作用：统一三个页面的视觉风格，居中显示表单
+   ====================================== */
+.page-container {
+    max-width: 400px; /* 限制最大宽度 */
+    margin: 80px auto; /* 水平居中，顶部留出空间 */
+    background: #fff;
+    padding: 40px 35px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08); /* 柔和阴影 */
+    text-align: center;
+}
+
+.page-container h2 {
+    color: #333;
+    margin-bottom: 30px;
+    font-weight: 500; /* 中等粗细，不生硬 */
+}
+
+.page-container form {
+    text-align: left; /* 表单内容左对齐 */
+}
+
+.page-container input[type="text"],
+.page-container input[type="password"] {
+    background: #f8f9fa; /* 浅灰色背景：与白色容器区分 */
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 15px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s; /* 边框颜色过渡动画 */
+}
+
+/* 输入框聚焦效果 */
+.page-container input[type="text"]:focus,
+.page-container input[type="password"]:focus {
+    outline: none; /* 清除默认聚焦轮廓 */
+    border-color: #3498db; /* 边框变为主题蓝色 */
+    background: #fff; /* 背景变为白色，突出当前输入 */
+}
+
+/* 复选框行：记住我和忘记密码 */
+.page-container .checkbox-row {
+    display: flex;
+    justify-content: space-between; /* 左右两端对齐 */
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.page-container label {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+}
+
+.page-container input[type="checkbox"] {
+    width: auto; /* 恢复默认宽度 */
+    height: 16px;
+    margin: 0 6px 0 0;
+    transform: translateY(1px); /* 微调垂直位置，与文字对齐 */
+    vertical-align: middle;
+}
+
+.page-container button {
+    width: 100%; /* 按钮占满整行 */
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+.page-container button:hover {
+    background: #2980b9; /* 悬停时变为更深的蓝色 */
+}
+
+/* 底部链接：登录/注册/找回密码之间的跳转 */
+.page-container .links {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.page-container .links a {
+    color: #3498db;
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+    padding: 0 20px;
+}
+
+/* 链接之间的分隔线 */
+.page-container .links a:not(:last-child)::after {
+    content: "|"; /* 使用伪元素添加分隔符 */
+    position: absolute;
+    right: 0;
+    color: #ccc;
+}
+
+.page-container .links a:hover {
+    text-decoration: underline;
+}
+
+/* ======================================
+   统一按钮样式
+   作用：统一管理员后台和留言板的按钮外观，通过颜色区分功能
+   ====================================== */
+
+/* 按钮基础样式：所有按钮通用 */
+.admin-btn,
+.comment-btn {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    margin-right: 5px;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 13px;
+    transition: opacity 0.2s;
+}
+
+.admin-btn:hover,
+.comment-btn:hover {
+    opacity: 0.8;
+}
+
+/* 升级/成功按钮：绿色 */
+.btn-upgrade {
+    background-color: #28a745 !important;
+}
+
+/* 删除/危险按钮：红色 */
+.btn-delete {
+    background-color: #dc3545 !important;
+    color: white !important;
+}
+
+/* 回复按钮：蓝色 */
+.btn-reply {
+    background-color: #3498db !important;
+}
+
+/* 提交按钮：蓝色 */
+.btn-submit {
+    background-color: #3498db !important;
+    color: white !important;
+}
+
+/* 回复中的删除链接：仅文字样式，无按钮背景 */
+.reply-delete-link {
+    font-size: 12px !important;
+    color: #e74c3c !important;
+    text-decoration: none !important;
+    background: none !important;
+    padding: 0 !important;
+    margin-left: 10px;
+    border: none !important;
+    cursor: pointer;
+}
+
+.reply-delete-link:hover {
+    text-decoration: underline !important;
+}
+
+/* ======================================
+   管理员后台统一表格样式
+   作用：美化用户管理和留言管理的表格
+   ====================================== */
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse; /* 合并边框 */
+    margin-bottom: 20px;
+}
+
+/* 表头 */
+.admin-table thead tr {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #e9ecef; /* 粗边框，与表体区分 */
+}
+
+.admin-table th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #495057;
+}
+
+/* 表体 */
+.admin-table tbody tr {
+    border-bottom: 1px solid #e9ecef;
+    transition: background-color 0.2s; /* 背景色过渡动画 */
+}
+
+/* 行悬停效果 */
+.admin-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.admin-table td {
+    padding: 12px 15px;
+    vertical-align: middle; /* 垂直居中 */
+}
+
+/* 工具类：文字居中 */
+.admin-table .text-center {
+    text-align: center;
+}
+
+/* 工具类：小号文字 */
+.admin-table .text-small {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+/* 内容单元格：长文本截断显示 */
+.admin-table .content-cell {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis; /* 超出部分显示省略号 */
+    white-space: nowrap; /* 强制不换行 */
+}
+
+/* 角色徽章：通过颜色区分管理员和普通用户 */
+.admin-table .role-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: white;
+}
+
+.admin-table .role-admin {
+    background-color: #dc3545; /* 管理员：红色 */
+}
+
+.admin-table .role-user {
+    background-color: #6c757d; /* 普通用户：灰色 */
+}
+
+/* 图片状态标识 */
+.admin-table .has-image {
+    color: #28a745; /* 有图片：绿色 */
+    font-weight: 600;
+}
+
+.admin-table .no-image {
+    color: #6c757d; /* 无图片：灰色 */
+}
+
+/* ======================================
+   管理员后台左侧边栏头像样式
+   作用：显示管理员头像和身份信息
+   ====================================== */
+
+.sidebar-admin-info {
+    text-align: center;
+    padding: 25px 15px;
+    border-bottom: 1px solid #34495e; /* 底部分隔线 */
+    margin-bottom: 10px;
+}
+
+.sidebar-admin-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%; /* 圆形头像 */
+    object-fit: cover; /* 保持图片比例，裁剪多余部分 */
+    border: 3px solid #3498db; /* 蓝色边框 */
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2); /* 阴影增加立体感 */
+}
+
+.sidebar-admin-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.sidebar-admin-role {
+    color: #bdc3c7; /* 浅灰色：弱化角色信息 */
+    font-size: 12px;
+}
